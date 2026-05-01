@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>f4hrozi | Bio Link</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <div class="bg-blob blob1"></div>
+  <div class="bg-blob blob2"></div>
+  <div class="bg-blob blob3"></div>
+
+  <div class="card">
+
+    <div class="avatar-wrapper">
+      <div class="avatar-ring"></div>
+      <img src="foto-keren.jpg" alt="f4hrozi" class="avatar" onerror="this.src='https://ui-avatars.com/api/?name=f4hrozi&background=7c3aed&color=fff&size=100'" />
+      <span class="badge"></span>
+    </div>
+
+    <h1 class="username">f4hrozi</h1>
+    <p class="tagline">✨ Content Creator & Gamer | TikTok 🎵</p>
+
+    <div class="stats">
+      <div class="stat-item">
+        <span class="stat-num" id="followers">
+          <span class="loading-dot"></span>
+        </span>
+        <span class="stat-label">Followers</span>
+      </div>
+      <div class="divider-v"></div>
+      <div class="stat-item">
+        <span class="stat-num" id="videos">
+          <span class="loading-dot"></span>
+        </span>
+        <span class="stat-label">Videos</span>
+      </div>
+      <div class="divider-v"></div>
+      <div class="stat-item">
+        <span class="stat-num" id="likes">
+          <span class="loading-dot"></span>
+        </span>
+        <span class="stat-label">Likes</span>
+      </div>
+    </div>
+
+    <div class="links">
+
+      <a href="https://saweria.co/f4hrozi" target="_blank" class="btn btn-saweria">
+        <div class="btn-icon">
+          <img src="https://saweria.co/favicon.ico" alt="saweria"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+            style="width:24px;height:24px;border-radius:4px;" />
+          <i class="fas fa-heart" style="display:none;color:#fff;font-size:1.2rem;"></i>
+        </div>
+        <div class="btn-text">
+          <span class="btn-title">Dukung di Saweria</span>
+          <span class="btn-sub">Support konten saya ☕</span>
+        </div>
+        <i class="fas fa-chevron-right btn-arrow"></i>
+      </a>
+
+      <a href="https://api.whatsapp.com/send/?phone=6287786386385&text&type=phone_number&app_absent=0" target="_blank" class="btn btn-wa">
+        <div class="btn-icon">
+          <i class="fab fa-whatsapp" style="font-size:1.5rem;color:#fff;"></i>
+        </div>
+        <div class="btn-text">
+          <span class="btn-title">Chat WhatsApp</span>
+          <span class="btn-sub">ORDER JOKI VIA WHATSAPP 📲</span>
+        </div>
+        <i class="fas fa-chevron-right btn-arrow"></i>
+      </a>
+
+      <a href="https://discord.gg/rxVXwS9KFk" target="_blank" class="btn btn-discord">
+        <div class="btn-icon">
+          <i class="fab fa-discord" style="font-size:1.5rem;color:#fff;"></i>
+        </div>
+        <div class="btn-text">
+          <span class="btn-title">Join Discord</span>
+          <span class="btn-sub">ORDER JOKI VIA DISCORD 🎮</span>
+        </div>
+        <i class="fas fa-chevron-right btn-arrow"></i>
+      </a>
+
+    </div>
+
+    <p class="footer">Made by f4hrozi</p>
+  </div>
+
+  <script>
+    // Fungsi untuk mengubah angka jadi format K (Ribu) atau M (Juta)
+    function formatNum(num) {
+      // Pastikan num adalah angka dan bukan undefined/null
+      if (!num || isNaN(num)) return '—';
+      
+      const parsedNum = Number(num);
+      if (parsedNum >= 1000000) return (parsedNum / 1000000).toFixed(1) + 'M';
+      if (parsedNum >= 1000) return (parsedNum / 1000).toFixed(1) + 'K';
+      return parsedNum.toString();
+    }
+
+    // Fungsi utama untuk mengambil data dari backend
+    async function fetchStats() {
+      try {
+        // Mengarah ke route /api/tiktok yang ada di server.js
+        const res = await fetch('/api/tiktok');
+        const data = await res.json();
+
+        // Cek kalau ada error dari server
+        if (data.error || data.followers === "N/A") {
+          throw new Error("Data tidak tersedia");
+        }
+
+        // Tampilkan angka ke HTML
+        document.getElementById('followers').textContent = formatNum(data.followers);
+        document.getElementById('videos').textContent = formatNum(data.videos);
+        document.getElementById('likes').textContent = formatNum(data.likes);
+        
+      } catch (e) {
+        console.error("Gagal memuat stats:", e);
+        // Kalau error, tampilkan tanda strip
+        document.getElementById('followers').textContent = '—';
+        document.getElementById('videos').textContent = '—';
+        document.getElementById('likes').textContent = '—';
+      }
+    }
+
+    // Jalankan pertama kali saat halaman dibuka
+    fetchStats();
+    
+    // Update data otomatis setiap 60 detik (60000 ms)
+    setInterval(fetchStats, 60000);
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "biolink-f4hrozi",
+  "version": "1.0.0",
+  "description": "Bio Link Website f4hrozi",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "author": "f4hrozi",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.15.2",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
